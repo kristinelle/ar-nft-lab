@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web-Based AR Feature Tracking System</title>
+    <script src="https://docs.opencv.org/4.x/opencv.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>WEB-BASED AR FEATURE TRACKER</h1>
+        <p><strong>Instructions</strong><br>
+            1. Upload an RGB image. <br>
+            2. Generate grayscale image and detect features. <br>
+            3. Save and export the processed image as your marker. <br>
+            4. Print the marker image on A4 paper. <br>
+            5. Launch AR and point your camera at the marker to see the 3D object. <br>
+            <strong>Note:</strong> The AR scene uses the marker image you saved - point your camera at the printed marker!
+        </p>
+
+        <section class="controls">
+            <input type="file" id="upload" accept="image/*" onchange="previewImage(event)">
+            <div class="button-group">
+                <button onclick="generateFeatures()">Detect Features</button>
+                <button onclick="saveMarker()" style="background-color: #9e476a;">Save as Marker</button>
+                <button onclick="resetImage()" style="background-color: #6c757d;">Reset</button>
+            </div>
+        </section>
+
+        <section class="preview">
+            <canvas id="canvas"></canvas>
+            <div id="status">
+                <p>Waiting for image upload...</p>
+            </div>
+        </section>
+
+        <section class="navigation">
+            <button id="arLaunchBtn" class="arbutton" onclick="prepareAndLaunchAR()" disabled>
+                Launch AR Scene
+            </button>
+        </section>
+
+        <br>
+        <f>Created By: Kristine Elle Benjamin & Uthaya Darshni A/P Prakash</f>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
